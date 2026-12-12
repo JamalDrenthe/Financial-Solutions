@@ -385,7 +385,7 @@ const Zzp = () => {
                     {
                       box: 'Box 1',
                       title: 'Werk & woning',
-                      desc: 'Hier valt jouw winst uit onderneming onder. Belast via een progressief tarief (36,97% – 49,50%). Dit is waar deze tool zich op richt.',
+                      desc: 'Hier valt jouw winst uit onderneming onder. Belast via een progressief tarief (36,97% tot 49,50%). Dit is waar deze tool zich op richt.',
                       active: true,
                     },
                     {

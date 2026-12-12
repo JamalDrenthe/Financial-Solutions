@@ -73,7 +73,7 @@ function Overview({ onNavigate }) {
         </h1>
 
         <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#D4D4D8] max-w-[62ch]">
-          Ik vertaal financiële vraagstukken naar berekeningen die je kunt controleren en processen die je kunt automatiseren — van factuurafwijkingen vóór betaling en kasstroomtiming tot tarief- en belastingreserveringen.
+          Ik vertaal financiële vraagstukken naar berekeningen die je kunt controleren en processen die je kunt automatiseren. Van factuurafwijkingen vóór betaling en kasstroomtiming tot tarief- en belastingreserveringen.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -155,7 +155,7 @@ function Overview({ onNavigate }) {
                 Time Gap Cashflow
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#D4D4D8]">
-                Laat zien hoe een bedrijf met voldoende eindsaldo tussendoor krap kan komen te zitten — en hoe alleen het vervroegen van één ontvangst kasdruk wegneemt.
+                Laat zien hoe een bedrijf met voldoende eindsaldo tussendoor krap kan komen te zitten, en hoe alleen het vervroegen van één ontvangst kasdruk wegneemt.
               </p>
             </div>
 
@@ -301,7 +301,7 @@ function Overview({ onNavigate }) {
           </div>
           <div>
             <h3 className="text-base font-semibold text-[#FAFAFA]">
-              Waar AI past — en waar vaste regels gelden
+              Waar AI past, en waar vaste regels gelden
             </h3>
             <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#D4D4D8]">
               AI past bijvoorbeeld om gegevens uit een factuur voor te stellen. Bedragen en drempels laat ik door vaste regels controleren; financiële beslissingen blijven bij de verantwoordelijke. Er is geen live AI- of ERP-koppeling in deze demo.
@@ -1285,7 +1285,7 @@ function App() {
             type="button"
             onClick={() => navigate(0)}
             className="inline-flex items-center gap-3 min-h-[44px] py-1 text-left cursor-pointer shrink-0"
-            aria-label="Financial Solutions — ga naar Overzicht"
+            aria-label="Financial Solutions, ga naar Overzicht"
           >
             <img
               src="jdlogo-dark-transparent.png"
