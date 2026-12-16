@@ -1199,7 +1199,10 @@ function App() {
   const bodyRef = useRef(null);
 
   useEffect(() => {
-    const syncFromUrl = () => setTab(indexFromHash(window.location.hash));
+    const syncFromUrl = () => {
+      setTab(indexFromHash(window.location.hash));
+      setMenuOpen(false);
+    };
     window.addEventListener('hashchange', syncFromUrl);
     window.addEventListener('popstate', syncFromUrl);
     return () => {
@@ -1210,6 +1213,7 @@ function App() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    menuItemRefs.current[tab]?.focus();
     const onPointerDown = (e) => {
       if (!menuWrap.current?.contains(e.target)) setMenuOpen(false);
     };
@@ -1225,7 +1229,7 @@ function App() {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, tab]);
 
   const navigate = (index) => {
     const targetHash = hashFromIndex(index);
@@ -1256,18 +1260,6 @@ function App() {
       e.preventDefault();
       menuItemRefs.current[lastIdx]?.focus();
     }
-  };
-
-  const toggleMenu = () => {
-    setMenuOpen((prev) => {
-      const next = !prev;
-      if (next) {
-        requestAnimationFrame(() => {
-          menuItemRefs.current[tab]?.focus();
-        });
-      }
-      return next;
-    });
   };
 
   const pageMeta = subpageIntro[tab];
@@ -1305,8 +1297,7 @@ function App() {
               type="button"
               aria-expanded={menuOpen}
               aria-controls="hoofdnavigatie"
-              aria-haspopup="true"
-              onClick={toggleMenu}
+              onClick={() => setMenuOpen((open) => !open)}
               className={`inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] px-3 sm:px-3.5 rounded-md border text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 menuOpen
                   ? 'bg-[#16161A] border-[#3B82F6] text-white'
@@ -1325,7 +1316,7 @@ function App() {
               id="hoofdnavigatie"
               aria-label="Modules"
               hidden={!menuOpen}
-              className="absolute right-0 top-[calc(100%+8px)] w-[min(19rem,calc(100vw-32px))] bg-[#111114] border border-[#24242B] rounded-lg p-2 shadow-2xl shadow-black/70"
+              className="absolute right-0 top-[calc(100%+8px)] w-[min(19rem,calc(100vw-32px))] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-[#111114] border border-[#24242B] rounded-lg p-2 shadow-2xl shadow-black/70"
             >
               <div className="space-y-1">
                 {destinations.map((dest, idx) => {
