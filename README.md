@@ -1,6 +1,8 @@
 # Financial Solutions
 
-Interactieve portfoliocase van Jamal Drenthe: factuurcontrole, Time Gap Cashflow, ZZP Netto, Vastgoed Vliegwiel, rekenmodules en financiële automatiseringen. De demo gebruikt voorbeeldgegevens en verstuurt geen berichten, betalingen of boekingen.
+[Open Financial Solutions](https://finance.jamaldrenthe.com/) · [Portfolio](https://jamaldrenthe.com/)
+
+Financial Solutions is een interactieve portfoliocase voor financiële processen en automatisering. Time Gap Cashflow laat zien waar timingverschillen tot een tijdelijk tekort leiden. Andere voorbeelden behandelen netto inkomen voor zelfstandigen, vastgoedsimulaties en werkkapitaal. De demo gebruikt voorbeeldgegevens en verstuurt geen berichten, betalingen of boekingen.
 
 ```sh
 npm ci
@@ -8,4 +10,4 @@ npm run dev
 npm run build
 ```
 
-Statische React/Vite-site. De rekenlogica staat los van de presentatie en gebruikt geen API-sleutels. De build staat in `dist/`.
+React en Vite. Rekenlogica en presentatie zijn gescheiden; de statische build staat in `dist/`.
